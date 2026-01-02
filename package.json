@@ -1,0 +1,43 @@
+{
+  "name": "products-assessment",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "lint:fix": "eslint --fix",
+    "docker:build": "docker build -t products-dashboard .",
+    "docker:run": "docker run -d -p 3000:3000 --name products-assessment products-dashboard",
+    "docker:start": "docker start products-assessment",
+    "docker:stop": "docker stop products-assessment",
+    "docker:restart": "docker restart products-assessment",
+    "docker:logs": "docker logs -f products-assessment",
+    "docker:remove": "docker stop products-assessment && docker rm products-assessment",
+    "docker:clean": "docker stop products-assessment || true && docker rm products-assessment || true && docker rmi products-dashboard || true",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs:compose": "docker-compose logs -f",
+    "docker:rebuild": "docker-compose up -d --build"
+  },
+  "dependencies": {
+    "@mantine/charts": "^8.3.10",
+    "@mantine/core": "^8.3.10",
+    "@mantine/hooks": "^8.3.10",
+    "next": "16.1.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "recharts": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
